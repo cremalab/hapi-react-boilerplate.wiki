@@ -1,4 +1,4 @@
-This article outlines how to authenticate responses with [JWT](https://github.com/dwyl/learn-json-web-tokens) using [hapi-auth-jwt2](https://github.com/dwyl/hapi-auth-jwt2). See [link me here]() for a guide on creating a login form/routes.
+This article outlines how to authenticate responses with [JWT](https://github.com/dwyl/learn-json-web-tokens) using [hapi-auth-jwt2](https://github.com/dwyl/hapi-auth-jwt2). See [Authentication:JWT:-Login-and-Logout-with-JWT2](https://github.com/cremalab/hapi-react-boilerplate/wiki/Authentication:JWT:-Login-and-Logout-with-JWT2) for a guide on creating a login form/routes.
 
 Simple authentication with JWT is useful if you want to protect API requests from unauthenticated users. This method is recommended if you only want to authenticate JSON API routes and will leave all unauthenticated/unauthorized responses in a client/consumer application.
 
