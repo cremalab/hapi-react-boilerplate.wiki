@@ -92,7 +92,7 @@ module.exports = [
   {
     method: 'GET',
     path: '/api/freeInfo',
-    handler: handlers.publicIndex,
+    handler: handlers.index,
     config: {
       auth: false, // Does not attempt to validate JWT
       description: 'Public route, returns cool free info',
@@ -105,3 +105,20 @@ module.exports = [
 ]
 ```
 
+Then you can do stuff with the credentials/authentication in your route handlers.
+
+**server/someOtherPlugin/handlers/someOtherPluginHandlers.js**
+```js
+module.exports = {
+  index(request, reply) {
+    const { isAuthenticated, credentials } = request.auth
+    let criteria = { public: true }
+    
+    if (isAuthenticated) {
+      criteria = { public: false, user_id: credentials.id }
+    }
+
+    return database.info.find(criteria).then(info => reply(info))
+  }
+}
+```
