@@ -94,3 +94,37 @@ module.exports = {
   },
 }
 ```
+
+### Client
+Here's an example of login/logout requests with [Axios](https://github.com/mzabriskie/axios). You could do the same with Fetch or any other HTTP library, as long as you set the `Authorization` header to be the received token.
+
+```js
+function submitLogin() {
+  axios.post('/api/login', {
+    email: 'support@cremalab.com',
+    password: 'iAmSecure'
+  })
+  .then((response) => {
+    // Authentication successful
+    // Set axios config to add Authorization header to every request with  token
+    axios.defaults.headers.common['Authorization'] = response.token
+    doNextThing()
+  })
+  .catch((error) => {
+    // Authentication failed
+    alert(error.message)
+  })
+}
+
+function logout() {  
+  axios.get('/api/logout')
+  .then(function (response) {
+    axios.defaults.headers.common['Authorization'] = null
+    doNextThing()
+  })
+  .catch(function (error) {
+    // Authentication failed
+    alert('you are trespassing')
+  })
+}
+```
